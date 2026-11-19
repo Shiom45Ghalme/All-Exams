@@ -1,3 +1,25 @@
+#### Option 1: Run Both Servers Separately
+
+**Terminal 1 - Backend:**
+ 
+cd server
+npm run dev
+```
+The backend server will start on `http://localhost:5000`
+
+**Terminal 2 - Frontend:**
+ 
+cd client
+npm run dev
+
+
+//admin login
+
+Email: admin@docucenter.com
+Password: admin123
+
+
+
 # 📚 All Exams - Exam Management System
 
 A comprehensive full-stack web application for managing exams, documents, and student tracking. This platform allows administrators to create and manage exams, while users can track their exam schedules, upload documents, and receive notifications.
