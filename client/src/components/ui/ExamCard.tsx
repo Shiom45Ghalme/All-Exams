@@ -1,4 +1,4 @@
-import { CalendarIcon, ClockIcon, ExternalLinkIcon, BellIcon, BellOffIcon } from 'lucide-react';
+import { CalendarIcon, ClockIcon, ExternalLinkIcon, BellIcon } from 'lucide-react';
 import { formatDistance } from 'date-fns';
 import { Exam } from '@/lib/types';
 import { useExams } from '@/lib/stores/exams-store';
@@ -93,19 +93,13 @@ export const ExamCard = ({ exam }: ExamCardProps) => {
             </CardTitle>
           </div>
           <Button
-            size="icon"
-            variant="ghost"
+            size="sm"
+            variant={exam.isSubscribed ? "default" : "outline"}
             onClick={handleSubscription}
-            className="transition-colors"
+            className={`transition-all gap-1.5 ${exam.isSubscribed ? "bg-primary text-primary-foreground" : ""}`}
           >
-            {exam.isSubscribed ? (
-              <BellIcon className="h-5 w-5 text-primary" />
-            ) : (
-              <BellOffIcon className="h-5 w-5 text-muted-foreground" />
-            )}
-            <span className="sr-only">
-              {exam.isSubscribed ? 'Unsubscribe from notifications' : 'Subscribe to notifications'}
-            </span>
+            <BellIcon className="h-4 w-4" />
+            {exam.isSubscribed ? "Subscribed" : "Subscribe"}
           </Button>
         </div>
       </CardHeader>
